@@ -83,8 +83,13 @@ def build_html(tasks):
         for d in DELIVERABLE_ORDER
     )
 
-    # 分类分组的展示信息: 顺序取实际出现过的分类(未预设的自动追加末尾)
-    cat_order = collect_categories(tasks)
+    # 分类展示信息: 覆盖全部预设分类 + 数据里出现的未知分类。
+    # 不能只取 collect_categories(tasks) —— 那样尚未有任务的分类(如新加的"论文")
+    # 不会进入内嵌的 CAT_ORDER/CAT_META, 页面通过 /api/tasks 加载到新分类任务时
+    # 只能退化成"末尾 + 📁/默认灰", 要重新生成页面才恢复正常。
+    cat_order = list(CATEGORY_ORDER) + [
+        c for c in collect_categories(tasks) if c not in CATEGORY_ORDER
+    ]
     cat_meta = {
         c: {
             "icon": CATEGORY_ICON.get(c, CATEGORY_FALLBACK_ICON),

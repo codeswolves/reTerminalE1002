@@ -731,6 +731,7 @@ __COMMON_CSS__
     <a class="navbtn" href="/task_flow.html">流程跟踪</a>
     <a class="navbtn" href="/quadrant.html">四象限</a>
     <a class="navbtn" href="/ideas.html">💡 灵感胶囊</a>
+    <a class="navbtn" href="/mood.html">📔 心情</a>
   </div>
   <div class="hdr">
     <div>

@@ -249,6 +249,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <a class="nav-link" href="quadrant.html">四象限</a>
       <a class="nav-link" href="task_flow.html">流程跟踪</a>
       <a class="nav-link" href="project_index.html">项目管理</a>
+      <a class="nav-link" href="mood.html">📔 心情</a>
     </div>
   </div>
 

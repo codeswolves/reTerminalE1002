@@ -55,6 +55,7 @@ from ideas_store import (  # noqa: E402
     set_idea_field,
     unlink_idea,
 )
+from mood_store import delete_mood, read_moods, set_mood  # noqa: E402
 from week_plan import (  # noqa: E402
     BREAK_END,
     BREAK_START,
@@ -352,6 +353,9 @@ class TaskFlowHandler(SimpleHTTPRequestHandler):
             # 专利以"未公开"为新颖性前提, 这些想法不能出现在无鉴权的公网端点上 ——
             # 这条路径名本身也在提醒后来者别把它挪回去
             self._send_json(read_ideas())
+        elif path == "/mood_api/list":
+            # 心情比灵感更私密, 同样**不挂 /api/**(公网 nginx 只反代 /api/)。
+            self._send_json({"days": read_moods()})
         elif path.startswith("/project/"):
             rel = unquote(path[len("/project/"):]) or "project_index.html"
             self._send_file(self._safe_project_path(rel))
@@ -1063,6 +1067,17 @@ class TaskFlowHandler(SimpleHTTPRequestHandler):
         elif path == "/idea_api/delete":
             data = self._read_body()
             self._send_json(_ok_err(*delete_idea(data.get("id"))))
+
+        # ---------------- 每日心情 ----------------
+        # 与灵感同样挂在 /mood_api/ 而非 /api/ 下, 不进公网反代。
+        elif path == "/mood_api/set":
+            data = self._read_body()
+            self._send_json(_ok_err(*set_mood(
+                data.get("day"), data.get("mood"), data.get("note"))))
+
+        elif path == "/mood_api/delete":
+            data = self._read_body()
+            self._send_json(_ok_err(*delete_mood(data.get("day"))))
 
         elif path == "/idea_api/promote":
             data = self._read_body()

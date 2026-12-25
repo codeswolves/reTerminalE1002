@@ -597,6 +597,7 @@ TEMPLATE = r"""<!DOCTYPE html>
            (公网博客是把它们平铺在站点根目录, 所以不能用 ../project/ 这种本地路径) -->
       <a class="nav-link" href="project_index.html">项目管理</a>
       <a class="nav-link" href="ideas.html">💡 灵感胶囊</a>
+      <a class="nav-link" href="mood.html">📔 心情</a>
     </div>
   </div>
 

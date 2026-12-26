@@ -64,8 +64,10 @@ def step_generate_tasks():
     # generate_ideas.py 不能漏(设计文档 §9 第 6 项): 漏了它, 灵感页只在本地手动生成时
     # 才更新, 而其它页面每天都刷 —— 会出现"任务页是今天的、灵感页是上周的"
     # generate_mood.py 同理: 漏了它 mood.html 的日历永远停在手动生成那一天
+    # generate_kid_study.py 也一样: 小猫打卡页的月历/最近记录要随每天刷新
     for script in ["generate_tasks_view.py", "generate_task_flow.py", "generate_quadrant.py",
-                   "generate_project.py", "generate_ideas.py", "generate_mood.py"]:
+                   "generate_project.py", "generate_ideas.py", "generate_mood.py",
+                   "generate_kid_study.py"]:
         cmd = [sys.executable, str(SRC_DIR.parent / "generators" / script)]
         result = subprocess.run(cmd, cwd=str(BASE_DIR))
         if result.returncode != 0:

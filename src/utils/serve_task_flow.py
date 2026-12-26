@@ -56,6 +56,13 @@ from ideas_store import (  # noqa: E402
     unlink_idea,
 )
 from mood_store import delete_mood, read_moods, set_mood  # noqa: E402
+from kid_study_store import (  # noqa: E402
+    delete_day as kid_delete_day,
+    read_kid_study,
+    set_note as kid_set_note,
+    set_sticker as kid_set_sticker,
+    toggle_item as kid_toggle_item,
+)
 from week_plan import (  # noqa: E402
     BREAK_END,
     BREAK_START,
@@ -356,6 +363,9 @@ class TaskFlowHandler(SimpleHTTPRequestHandler):
         elif path == "/mood_api/list":
             # 心情比灵感更私密, 同样**不挂 /api/**(公网 nginx 只反代 /api/)。
             self._send_json({"days": read_moods()})
+        elif path == "/kid_api/list":
+            # 小朋友的学习记录也只留在本地, 不进公网反代。
+            self._send_json({"days": read_kid_study()})
         elif path.startswith("/project/"):
             rel = unquote(path[len("/project/"):]) or "project_index.html"
             self._send_file(self._safe_project_path(rel))
@@ -1078,6 +1088,24 @@ class TaskFlowHandler(SimpleHTTPRequestHandler):
         elif path == "/mood_api/delete":
             data = self._read_body()
             self._send_json(_ok_err(*delete_mood(data.get("day"))))
+
+        # ---------------- 小猫学习打卡 ----------------
+        # 与灵感、心情同样挂在独立前缀下, 不进公网反代。
+        elif path == "/kid_api/toggle":
+            data = self._read_body()
+            self._send_json(_ok_err(*kid_toggle_item(data.get("day"), data.get("key"))))
+
+        elif path == "/kid_api/set_note":
+            data = self._read_body()
+            self._send_json(_ok_err(*kid_set_note(data.get("day"), data.get("note"))))
+
+        elif path == "/kid_api/set_sticker":
+            data = self._read_body()
+            self._send_json(_ok_err(*kid_set_sticker(data.get("day"), data.get("sticker"))))
+
+        elif path == "/kid_api/delete":
+            data = self._read_body()
+            self._send_json(_ok_err(*kid_delete_day(data.get("day"))))
 
         elif path == "/idea_api/promote":
             data = self._read_body()

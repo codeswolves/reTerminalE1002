@@ -20,3 +20,8 @@ output/project/
 
 # 浏览器调试工具(playwright-cli)的临时目录
 .playwright-cli/
+
+# 汪汪队小狗头像原图与临时预览(仅保留抠好后的 ready/*.webp)
+assets/kid_pups/pup-*.png
+assets/kid_pups/princess-*.png
+assets/kid_pups/*preview.png

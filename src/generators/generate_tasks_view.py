@@ -113,10 +113,10 @@ def build_html(tasks):
     min-height: 100vh;
     padding: 28px 20px 48px;
   }}
-  .wrap {{ max-width: 960px; margin: 0 auto; }}
+  .wrap {{ max-width: 1280px; margin: 0 auto; }}
 
   /* 顶部标题行: 窄屏时靠媒体查询换成纵向堆叠 */
-  .head-left {{ display: flex; align-items: center; min-width: 0; }}
+  .head-left {{ display: flex; align-items: center; flex: 1; flex-wrap: wrap; row-gap: 8px; min-width: 0; }}
   .head-title {{ min-width: 0; }}
 
   /* 顶部 */
@@ -124,9 +124,9 @@ def build_html(tasks):
     display: flex; align-items: flex-end; justify-content: space-between;
     margin-bottom: 18px;
   }}
-  .title {{ font-size: 26px; font-weight: 700; color: #1f2733; letter-spacing: 1px; }}
-  .subtitle {{ font-size: 13px; color: #5a6577; margin-top: 6px; }}
-  .stats {{ display: flex; gap: 10px; }}
+  .title {{ font-size: 26px; font-weight: 700; color: #1f2733; letter-spacing: 1px; white-space: nowrap; }}
+  .subtitle {{ font-size: 13px; color: #5a6577; margin-top: 6px; white-space: nowrap; }}
+  .stats {{ display: flex; gap: 10px; flex: none; }}
   .stat {{
     background: #ffffff; border: 1px solid #e3e8f0; border-radius: 10px;
     padding: 8px 14px; text-align: center; min-width: 76px;
@@ -214,7 +214,7 @@ def build_html(tasks):
   .add-task-btn {{
     background: #3b6fb0; color: #fff; border: none; border-radius: 20px;
     padding: 8px 18px; font-size: 13px; cursor: pointer; font-weight: 600;
-    transition: all .15s; margin-left: 12px;
+    transition: all .15s; margin-left: 12px; white-space: nowrap; flex: none;
   }}
   .add-task-btn:hover {{ background: #2d5a94; }}
 
